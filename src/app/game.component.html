@@ -1,0 +1,14 @@
+<div>Player health: {{ playerHealth$ | async }}</div>
+<div>Player health potions: {{ playerHealthPotions$ | async }}</div>
+<div>Enemy health: {{ enemyHealth$ | async }}</div>
+
+
+<button (click)="attackEnemy()">Attack Enemy</button>
+
+<button (click)="takeDamage()">Take Damage</button>
+
+<button (click)="heal()">Heal</button>
+
+<hr />
+
+<button (click)="restart()">Restart Game</button>
