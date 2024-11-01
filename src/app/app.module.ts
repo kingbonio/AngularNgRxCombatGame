@@ -5,14 +5,14 @@ import { AppComponent } from './app.component';
 import { StoreModule } from '@ngrx/store';
 import { CommonModule } from '@angular/common';
 import { gameReducer } from './state/game.reducer';
-import { GameComponent } from './game/game.component';
-import { EnemyComponent } from './enemy/enemy.component';
-import { PlayerComponent } from './player/player.component';
+import { PlayerModule } from './player/player.module';
+import { GameModule } from './game/game.module';
+import { EnemyModule } from './enemy/enemy.module';
 
 
 @NgModule({
-  imports: [CommonModule, BrowserModule, StoreModule.forRoot({}), StoreModule.forFeature('game', gameReducer)],
-  declarations: [AppComponent, GameComponent, EnemyComponent, PlayerComponent],
+  imports: [CommonModule, BrowserModule, PlayerModule, GameModule, EnemyModule, StoreModule.forRoot({}), StoreModule.forFeature('game', gameReducer)],
+  declarations: [AppComponent],
   providers: [],
   bootstrap: [AppComponent],
 })

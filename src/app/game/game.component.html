@@ -1,5 +1,12 @@
-<app-player></app-player>
-<app-enemy></app-enemy>
+<div class="characters-container">
+  <app-enemy></app-enemy>
+  <div class="action-information">
+    <div class="last-action-text">
+      {{ gameLastAction$ | async }}
+    </div>
+  </div>
+  <app-player></app-player>
+</div>
 
 
 <hr />

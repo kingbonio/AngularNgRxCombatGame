@@ -1,0 +1,18 @@
+.characters-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+
+  .action-information {
+    position: relative;
+    width: 200px;
+
+    .last-action-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+  }
+}

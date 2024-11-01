@@ -1,2 +1,11 @@
-
-<div>Enemy health: {{ enemyHealth$ | async }}</div>
+<div class="character-box">
+  <div class="character-image">
+    <div *ngIf="isDead(enemyHealth$ | async)" class="dead-overlay">
+      <div class="dead-text">
+        Dead
+      </div>
+    </div>
+  </div>
+  <div>Name: {{ enemyName$ | async }}</div>
+  <div>Health: {{ enemyHealth$ | async }}</div>
+</div>

@@ -1,10 +1,21 @@
+<div class="character-box">
+  <div class="character-image">
+    <div *ngIf="isDead(playerHealth$ | async)" class="dead-overlay">
+      <div class="dead-text">
+        Dead
+      </div>
+    </div>
+  </div>
+  <div>Name: {{ playerName$ | async }}</div>
+  <div>Health: {{ playerHealth$ | async }}</div>
+  <div>Health potions: {{ playerHealthPotions$ | async }}</div>
 
-<div>Player health: {{ playerHealth$ | async }}</div>
-<div>Player health potions: {{ playerHealthPotions$ | async }}</div>
+  <div class="actions">
 
+    <button [disabled]="isDead(playerHealth$ | async)" (click)="attackEnemy()">Attack </button>
 
-<button (click)="attackEnemy()">Attack Enemy</button>
+    <button [disabled]="isDead(playerHealth$ | async)" (click)="heal()">Heal</button>
 
-<button (click)="takeDamage()">Take Damage</button>
-
-<button (click)="heal()">Heal</button>
+    <button [disabled]="isDead(playerHealth$ | async)" (click)="takeDamage()">Take Damage</button>
+  </div>
+</div>
