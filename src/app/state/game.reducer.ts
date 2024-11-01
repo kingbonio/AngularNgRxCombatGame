@@ -17,7 +17,8 @@ export const gameReducer = createReducer(
           ...state.game.player,
           health: (state.game.player.health - 10 < 0) ? 0 : state.game.player.health - 10
         }
-      }
+      },
+      player: state.game.player
     }
   }),
   on(heal, (state) => {
@@ -25,7 +26,8 @@ export const gameReducer = createReducer(
       game: {
         ...state.game,
         player: takeHealthPotion(state.game.player)
-      }
+      },
+      player: state.game.player
     }
   }),
   on(takeDamageEnemy, (state) => {
@@ -36,7 +38,8 @@ export const gameReducer = createReducer(
           ...state.game.enemy,
           health: (state.game.enemy.health - 10 < 0) ? 0 : state.game.enemy.health - 10
         }
-      }
+      },
+      player: state.game.player
     }
   })
 )

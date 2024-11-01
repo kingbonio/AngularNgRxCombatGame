@@ -26,18 +26,17 @@ export interface IEnemy {
 }
 
 export interface IGame {
-  counter: number;
   player: IPlayer;
   enemy: IEnemy;
 }
 
 export interface IGameState {
-  game: IGame
+  game: IGame;
+  // player: IPlayer;
 }
 
 export const initialState: IGameState = {
   game: {
-    counter: 0,
     player: {
       health: 100,
       healthPotions: 3
@@ -45,22 +44,51 @@ export const initialState: IGameState = {
     enemy: {
       health: 30
     }
-  }
+  },
+  // player: {
+  //   health: 100,
+  //   healthPotions: 3
+  // }
 };
 
 
 export const selectGameState = createFeatureSelector<IGameState>('game');
-export const selectPlayerHealthState = createSelector(
+
+
+/**
+ * Player states
+ */
+
+export const selectPlayerState = createSelector(
   selectGameState,
-  (state: IGameState) => state.game.player.health
+  (state: IGameState) => state.game.player
+)
+
+export const selectPlayerHealth2 = createSelector(
+  selectPlayerState,
+  (state: IPlayer) => state.health
+)
+
+export const selectPlayerHealthState = createSelector(
+  selectPlayerState,
+  (state: IPlayer) => state.health
 )
 
 export const selectPlayerHealthPotionsState = createSelector(
+  selectPlayerState,
+  (state: IPlayer) => state.healthPotions
+)
+
+/**
+ * Enemy states
+ */
+
+export const selectEnemyState = createSelector(
   selectGameState,
-  (state: IGameState) => state.game.player.healthPotions
+  (state: IGameState) => state.game.enemy
 )
 
 export const selectEnemyHealthState = createSelector(
-  selectGameState,
-  (state: IGameState) => state.game.enemy.health
+  selectEnemyState,
+  (state: IEnemy) => state.health
 )
