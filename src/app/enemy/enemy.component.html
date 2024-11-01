@@ -6,6 +6,12 @@
       </div>
     </div>
   </div>
-  <div>Name: {{ enemyName$ | async }}</div>
-  <div>Health: {{ enemyHealth$ | async }}</div>
+  <div class="information-container">
+    <div>Name: {{ enemyName$ | async }}</div>
+    <div>Health: {{ enemyHealth$ | async }}</div>
+
+    <div class="actions">
+      <button [disabled]="isDead(enemyHealth$ | async) || (gameWhoseTurn$ | async) !== 'Enemy'" (click)="takeTurn()">Take Turn</button>
+    </div>
+  </div>
 </div>

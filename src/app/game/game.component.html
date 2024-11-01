@@ -1,14 +1,21 @@
-<div class="characters-container">
-  <app-enemy></app-enemy>
-  <div class="action-information">
-    <div class="last-action-text">
-      {{ gameLastAction$ | async }}
+<div class="game-container">
+  <div class="characters-container">
+    <app-enemy></app-enemy>
+    <div class="action-information">
+      <div class="information-container">
+        <div class="whose-turn">
+          {{ gameWhoseTurn$ | async }}'s turn
+        </div>
+        <div class="last-action-text">
+          {{ gameLastAction$ | async }}
+        </div>
+      </div>
     </div>
+    <app-player></app-player>
   </div>
-  <app-player></app-player>
+
+
+  <hr />
+
+  <button (click)="restart()">Restart Game</button>
 </div>
-
-
-<hr />
-
-<button (click)="restart()">Restart Game</button>

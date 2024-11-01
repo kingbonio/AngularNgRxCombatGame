@@ -1,7 +1,7 @@
 .character-box {
   width: 500px;
-  height: 500px;
-  border: solid red 1px;
+  height: 600px;
+  border: solid black 1px;
 
   .character-image {
     background-image: url("../../assets/images/enemy.png");
@@ -27,4 +27,8 @@
       }
     }
   }
+}
+
+.information-container {
+  padding: 20px;
 }

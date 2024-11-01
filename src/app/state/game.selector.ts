@@ -13,6 +13,7 @@ export interface IEnemy {
 
 export interface IInteractions {
   lastAction: string;
+  whoseTurn: string;
 }
 
 export interface IGame {
@@ -34,10 +35,11 @@ export const initialState: IGameState = {
     },
     enemy: {
       name: 'Evil Spirit',
-      health: 30,
+      health: 100,
     },
     interactions: {
       lastAction: 'You encounter an Evil Spirit',
+      whoseTurn: "Player"
     },
   },
 };
@@ -56,6 +58,11 @@ export const selectInteractions = createSelector(
 export const selectInteractionsLastAction = createSelector(
   selectInteractions,
   (state: IInteractions) => state.lastAction
+)
+
+export const selectInteractionsWhoseTurn = createSelector(
+  selectInteractions,
+  (state: IInteractions) => state.whoseTurn
 )
 
 

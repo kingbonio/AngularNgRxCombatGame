@@ -6,16 +6,16 @@
       </div>
     </div>
   </div>
-  <div>Name: {{ playerName$ | async }}</div>
-  <div>Health: {{ playerHealth$ | async }}</div>
-  <div>Health potions: {{ playerHealthPotions$ | async }}</div>
 
-  <div class="actions">
+  <div class="information-container">
+    <div>Name: {{ playerName$ | async }}</div>
+    <div>Health: {{ playerHealth$ | async }}</div>
+    <div>Health potions: {{ playerHealthPotions$ | async }}</div>
 
-    <button [disabled]="isDead(playerHealth$ | async)" (click)="attackEnemy()">Attack </button>
+    <div class="actions">
+      <button [disabled]="isDead(playerHealth$ | async) || (gameWhoseTurn$ | async) !== 'Player'" (click)="attackEnemy()">Attack </button>
 
-    <button [disabled]="isDead(playerHealth$ | async)" (click)="heal()">Heal</button>
-
-    <button [disabled]="isDead(playerHealth$ | async)" (click)="takeDamage()">Take Damage</button>
+      <button [disabled]="isDead(playerHealth$ | async) || (gameWhoseTurn$ | async) !== 'Player'" (click)="heal()">Heal</button>
+    </div>
   </div>
 </div>

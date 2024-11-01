@@ -1,7 +1,7 @@
 .character-box {
   width: 500px;
-  height: 500px;
-  border: solid red 1px;
+  height: 600px;
+  border: solid black 1px;
 
   .character-image {
     background-image: url("../../assets/images/player.png");
@@ -28,8 +28,12 @@
     }
   }
 
-  .actions {
-    display: flex;
-    align-content:flex-start
+
+  .information-container {
+    padding: 20px;
+
+    .actions {
+
+    }
   }
 }
