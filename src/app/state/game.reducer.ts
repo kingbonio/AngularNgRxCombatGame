@@ -1,5 +1,5 @@
 import { createReducer, on } from '@ngrx/store';
-import { takeDamage, heal, takeDamageEnemy, resetGame } from './game.actions';
+import { attackPlayer as attackPlayer, heal, takeDamageEnemy, resetGame } from './game.actions';
 import { initialState, IPlayer } from './game.selector';
 import { calculatePlayerDamage } from '../rules/combat-rules';
 
@@ -10,7 +10,19 @@ export const gameReducer = createReducer(
       ...initialState
     }
   }),
-  on(takeDamage, (state) => {
+  on(heal, (state) => {
+    return {
+      game: {
+        ...state.game,
+        player: takeHealthPotion(state.game.player),
+        interactions: {
+          lastAction: "Player healed",
+          whoseTurn: "Enemy"
+        }
+      }
+    }
+  }),
+  on(attackPlayer, (state) => {
     const damageTaken = calculatePlayerDamage(30);
     return {
       game: {
@@ -22,18 +34,6 @@ export const gameReducer = createReducer(
         interactions: {
           lastAction: `Player took ${damageTaken} damage`,
           whoseTurn: "Player"
-        }
-      }
-    }
-  }),
-  on(heal, (state) => {
-    return {
-      game: {
-        ...state.game,
-        player: takeHealthPotion(state.game.player),
-        interactions: {
-          lastAction: "Player healed",
-          whoseTurn: "Enemy"
         }
       }
     }

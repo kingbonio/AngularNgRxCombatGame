@@ -6,7 +6,7 @@ import {
   selectInteractionsWhoseTurn,
 } from '../state/game.selector';
 import { delay, filter, Observable, tap } from 'rxjs';
-import { takeDamage } from '../state/game.actions';
+import { attackPlayer } from '../state/game.actions';
 
 @Component({
   selector: 'app-enemy',
@@ -41,7 +41,7 @@ export class EnemyComponent implements OnInit {
   }
 
   public takeTurn(): void {
-    this.store.dispatch(takeDamage());
+    this.store.dispatch(attackPlayer());
   }
 
   public isDead(health: number | null): boolean {

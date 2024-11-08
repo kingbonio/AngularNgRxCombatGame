@@ -20,6 +20,7 @@ export interface IGame {
   player: IPlayer;
   enemy: IEnemy;
   interactions: IInteractions;
+  complete: boolean;
 }
 
 export interface IGameState {
@@ -41,10 +42,21 @@ export const initialState: IGameState = {
       lastAction: 'You encounter an Evil Spirit',
       whoseTurn: "Player"
     },
+    complete: false
   },
 };
 
 export const selectGameState = createFeatureSelector<IGameState>('game');
+
+/**
+ * Game states
+ */
+
+export const selectGameCompleted = createSelector(
+  selectGameState,
+  (state: IGameState) => state.game.complete
+);
+
 
 /**
  * Interactions states

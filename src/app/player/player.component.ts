@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { delay, filter, Observable, tap } from 'rxjs';
 import { selectInteractionsWhoseTurn, selectPlayerHealth as selectPlayerHealth, selectPlayerHealthPotionsState as selectPlayerHealthPotions, selectPlayerName } from '../state/game.selector';
-import { heal, takeDamage, takeDamageEnemy } from '../state/game.actions';
+import { heal, attackPlayer, takeDamageEnemy } from '../state/game.actions';
 
 @Component({
   selector: 'app-player',
@@ -34,7 +34,7 @@ export class PlayerComponent implements OnInit {
   }
 
   public takeDamage(): void  {
-    this.store.dispatch(takeDamage());
+    this.store.dispatch(attackPlayer());
   }
 
   public heal(): void  {
