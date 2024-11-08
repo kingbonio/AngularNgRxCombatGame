@@ -3,11 +3,11 @@
     <app-enemy></app-enemy>
     <div class="action-information">
       <div class="information-container">
-        <div class="whose-turn">
-          {{ gameWhoseTurn$ | async }}'s turn
-        </div>
         <div class="last-action-text">
           {{ gameLastAction$ | async }}
+        </div>
+        <div class="whose-turn">
+          {{ gameWhoseTurn$ | async }}'s turn
         </div>
       </div>
     </div>

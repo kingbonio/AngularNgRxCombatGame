@@ -1,4 +1,4 @@
-<div class="character-box">
+<div class="character-box" [ngClass]="charactersTurn ? 'characters-turn' : ''">
   <div class="character-image">
     <div *ngIf="isDead(enemyHealth$ | async)" class="dead-overlay">
       <div class="dead-text">

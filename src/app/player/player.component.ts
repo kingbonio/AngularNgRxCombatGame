@@ -1,16 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
-import { selectEnemyHealthState, selectInteractionsWhoseTurn, selectPlayerHealth as selectPlayerHealth, selectPlayerHealthPotionsState as selectPlayerHealthPotions, selectPlayerName } from '../state/game.selector';
-import { heal, resetGame, takeDamage, takeDamageEnemy } from '../state/game.actions';
+import { delay, filter, Observable, tap } from 'rxjs';
+import { selectInteractionsWhoseTurn, selectPlayerHealth as selectPlayerHealth, selectPlayerHealthPotionsState as selectPlayerHealthPotions, selectPlayerName } from '../state/game.selector';
+import { heal, takeDamage, takeDamageEnemy } from '../state/game.actions';
 
 @Component({
   selector: 'app-player',
   templateUrl: './player.component.html',
   styleUrls: ['./player.component.scss']
 })
-export class PlayerComponent {
+export class PlayerComponent implements OnInit {
   private storeLocal: Store;
+
+  public charactersTurn: boolean = false;
 
   public playerName$: Observable<string>;
   public playerHealth$: Observable<number>;
@@ -23,6 +25,12 @@ export class PlayerComponent {
     this.playerHealth$ = this.storeLocal.select(selectPlayerHealth);
     this.playerHealthPotions$ = this.storeLocal.select(selectPlayerHealthPotions);
     this.gameWhoseTurn$ = this.storeLocal.select(selectInteractionsWhoseTurn);
+  }
+
+  public ngOnInit(): void {
+    this.gameWhoseTurn$.pipe(
+      tap((whoseTurn) => this.charactersTurn = whoseTurn === 'Player' ? true : false),
+    ).subscribe();
   }
 
   public takeDamage(): void  {

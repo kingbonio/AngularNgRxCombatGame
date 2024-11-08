@@ -3,6 +3,10 @@
   height: 600px;
   border: solid black 1px;
 
+  &.characters-turn {
+    border: solid white 1px;
+  }
+
   .character-image {
     background-image: url("../../assets/images/player.png");
     background-repeat: no-repeat;
