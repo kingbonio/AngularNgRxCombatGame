@@ -13,9 +13,9 @@
     <div>Health potions: {{ playerHealthPotions$ | async }}</div>
 
     <div class="actions">
-      <button [disabled]="isDead(playerHealth$ | async) || (gameWhoseTurn$ | async) !== 'Player'" (click)="attackEnemy()">Attack </button>
+      <button [disabled]="isDead(playerHealth$ | async) || ((gameWhoseTurn$ | async) !== 'Player') || (gameCompleted$ | async)" (click)="attackEnemy()">Attack </button>
 
-      <button [disabled]="isDead(playerHealth$ | async) || (gameWhoseTurn$ | async) !== 'Player'" (click)="heal()">Heal</button>
+      <button [disabled]="isDead(playerHealth$ | async) || ((gameWhoseTurn$ | async) !== 'Player') || (gameCompleted$ | async)" (click)="heal()">Heal</button>
     </div>
   </div>
 </div>

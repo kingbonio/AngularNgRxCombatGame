@@ -9,9 +9,5 @@
   <div class="information-container">
     <div>Name: {{ enemyName$ | async }}</div>
     <div>Health: <span [ngClass]="charactersTurn ? 'highlight-text' : ''">{{ enemyHealth$ | async }}</span></div>
-
-    <div class="actions">
-      <button [disabled]="isDead(enemyHealth$ | async) || (gameWhoseTurn$ | async) !== 'Enemy'" (click)="takeTurn()">Take Turn</button>
-    </div>
   </div>
 </div>

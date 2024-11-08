@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { delay, filter, Observable, tap } from 'rxjs';
-import { selectInteractionsWhoseTurn, selectPlayerHealth as selectPlayerHealth, selectPlayerHealthPotionsState as selectPlayerHealthPotions, selectPlayerName } from '../state/game.selector';
+import { selectGameCompleted, selectInteractionsWhoseTurn, selectPlayerHealth as selectPlayerHealth, selectPlayerHealthPotionsState as selectPlayerHealthPotions, selectPlayerName } from '../state/game.selector';
 import { heal, attackPlayer, takeDamageEnemy } from '../state/game.actions';
 
 @Component({
@@ -18,6 +18,7 @@ export class PlayerComponent implements OnInit {
   public playerHealth$: Observable<number>;
   public playerHealthPotions$: Observable<number>;
   public gameWhoseTurn$: Observable<string>;
+  public gameCompleted$: Observable<boolean>;
 
   constructor(private store: Store) {
     this.storeLocal = store;
@@ -25,6 +26,7 @@ export class PlayerComponent implements OnInit {
     this.playerHealth$ = this.storeLocal.select(selectPlayerHealth);
     this.playerHealthPotions$ = this.storeLocal.select(selectPlayerHealthPotions);
     this.gameWhoseTurn$ = this.storeLocal.select(selectInteractionsWhoseTurn);
+    this.gameCompleted$ = this.storeLocal.select(selectGameCompleted);
   }
 
   public ngOnInit(): void {
