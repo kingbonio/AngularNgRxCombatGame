@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import {
   selectEnemyHealthState,
@@ -16,23 +16,16 @@ import { CharacterType } from '../../shared/types/characters';
   styleUrls: ['./enemy.component.scss'],
 })
 export class EnemyComponent implements OnInit {
-  private storeLocal: Store;
+  private store: Store = inject(Store);
+
+  public readonly enemyName$: Observable<string> = this.store.select(selectEnemyNameState);
+  public readonly enemyHealth$: Observable<number> = this.store.select(selectEnemyHealthState);
+  public readonly gameWhoseTurn$: Observable<CharacterType> = this.store.select(selectInteractionsWhoseTurn);
+  public readonly gameCompleted$: Observable<boolean> = this.store.select(selectGameCompleted);
+
   private takeTurnDelay: number = 1500;
 
   public charactersTurn: boolean = false;
-
-  public enemyName$: Observable<string>;
-  public enemyHealth$: Observable<number>;
-  public gameWhoseTurn$: Observable<string>;
-  public gameCompleted$: Observable<boolean>;
-
-  constructor(private store: Store) {
-    this.storeLocal = store;
-    this.enemyName$ = this.storeLocal.select(selectEnemyNameState);
-    this.enemyHealth$ = this.storeLocal.select(selectEnemyHealthState);
-    this.gameWhoseTurn$ = this.storeLocal.select(selectInteractionsWhoseTurn);
-    this.gameCompleted$ = this.storeLocal.select(selectGameCompleted);
-  }
 
   public ngOnInit(): void {
     this.gameWhoseTurn$.pipe(

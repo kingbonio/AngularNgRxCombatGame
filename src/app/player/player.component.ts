@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { delay, filter, Observable, tap } from 'rxjs';
 import { selectGameCompleted, selectInteractionsWhoseTurn, selectPlayerHealth as selectPlayerHealth, selectPlayerHealthPotionsState as selectPlayerHealthPotions, selectPlayerName } from '../state/game.selector';
@@ -11,24 +11,15 @@ import { CharacterType } from '../../shared/types/characters';
   styleUrls: ['./player.component.scss']
 })
 export class PlayerComponent implements OnInit {
-  private storeLocal: Store;
+  private store: Store = inject(Store);
 
   public charactersTurn: boolean = false;
 
-  public playerName$: Observable<string>;
-  public playerHealth$: Observable<number>;
-  public playerHealthPotions$: Observable<number>;
-  public gameWhoseTurn$: Observable<string>;
-  public gameCompleted$: Observable<boolean>;
-
-  constructor(private store: Store) {
-    this.storeLocal = store;
-    this.playerName$ = this.storeLocal.select(selectPlayerName);
-    this.playerHealth$ = this.storeLocal.select(selectPlayerHealth);
-    this.playerHealthPotions$ = this.storeLocal.select(selectPlayerHealthPotions);
-    this.gameWhoseTurn$ = this.storeLocal.select(selectInteractionsWhoseTurn);
-    this.gameCompleted$ = this.storeLocal.select(selectGameCompleted);
-  }
+  public playerName$: Observable<string> = this.store.select(selectPlayerName);
+  public playerHealth$: Observable<number> = this.store.select(selectPlayerHealth);
+  public playerHealthPotions$: Observable<number> = this.store.select(selectPlayerHealthPotions);
+  public gameWhoseTurn$: Observable<string> = this.store.select(selectInteractionsWhoseTurn);
+  public gameCompleted$: Observable<boolean> = this.store.select(selectGameCompleted);
 
   public ngOnInit(): void {
     this.gameWhoseTurn$.pipe(

@@ -14,7 +14,7 @@ export interface IEnemy {
 
 export interface IInteractions {
   lastAction: string;
-  whoseTurn: string;
+  whoseTurn: CharacterType;
 }
 
 export interface IGame {
