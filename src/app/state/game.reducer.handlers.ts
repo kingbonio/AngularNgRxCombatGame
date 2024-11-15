@@ -1,3 +1,4 @@
+import { CharacterType } from "../../shared/types/characters";
 import { calculatePlayerDamage } from "../util/combat-rules";
 import { getActionText, takeHealthPotion } from "../util/reducer.helpers";
 import { IGame, IGameState, initialState, IPlayer } from "./game.selector"
@@ -16,7 +17,7 @@ export class GameReducerHandlers {
         player: takeHealthPotion(state.game.player),
         interactions: {
           lastAction: "Player healed",
-          whoseTurn: "Enemy"
+          whoseTurn: CharacterType.ENEMY
         }
       }
     }
@@ -34,7 +35,7 @@ export class GameReducerHandlers {
         },
         interactions: {
           lastAction: getActionText('Player', damageTaken, playerHealth <= 0),
-          whoseTurn: "Player"
+          whoseTurn: CharacterType.PLAYER
         },
         complete: playerHealth <= 0
       }
@@ -53,7 +54,7 @@ export class GameReducerHandlers {
         },
         interactions: {
           lastAction: `Enemy took ${damageTaken} damage`,
-          whoseTurn: "Enemy"
+          whoseTurn: CharacterType.ENEMY
         },
         complete: enemyHealth <= 0
       },

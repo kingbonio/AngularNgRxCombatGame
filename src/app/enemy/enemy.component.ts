@@ -8,6 +8,7 @@ import {
 } from '../state/game.selector';
 import { delay, filter, Observable, switchMap, tap } from 'rxjs';
 import { attackPlayer } from '../state/game.actions';
+import { CharacterType } from '../../shared/types/characters';
 
 @Component({
   selector: 'app-enemy',
@@ -35,8 +36,8 @@ export class EnemyComponent implements OnInit {
 
   public ngOnInit(): void {
     this.gameWhoseTurn$.pipe(
-      tap((whoseTurn) => this.charactersTurn = whoseTurn === 'Enemy' ? true : false),
-      filter((whoseTurn) => whoseTurn === 'Enemy'),
+      tap((whoseTurn) => this.charactersTurn = whoseTurn === CharacterType.ENEMY ? true : false),
+      filter((whoseTurn) => whoseTurn === CharacterType.ENEMY),
       delay(this.takeTurnDelay),
       tap((whoseTurn) => {
         this.takeTurn();

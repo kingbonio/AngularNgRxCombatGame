@@ -1,4 +1,5 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
+import { CharacterType } from '../../shared/types/characters';
 
 export interface IPlayer {
   name: string;
@@ -40,7 +41,7 @@ export const initialState: IGameState = {
     },
     interactions: {
       lastAction: 'You encounter an Evil Spirit',
-      whoseTurn: "Player"
+      whoseTurn: CharacterType.PLAYER
     },
     complete: false
   },

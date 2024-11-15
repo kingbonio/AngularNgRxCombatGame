@@ -3,6 +3,7 @@ import { Store } from '@ngrx/store';
 import { delay, filter, Observable, tap } from 'rxjs';
 import { selectGameCompleted, selectInteractionsWhoseTurn, selectPlayerHealth as selectPlayerHealth, selectPlayerHealthPotionsState as selectPlayerHealthPotions, selectPlayerName } from '../state/game.selector';
 import { heal, attackPlayer, takeDamageEnemy } from '../state/game.actions';
+import { CharacterType } from '../../shared/types/characters';
 
 @Component({
   selector: 'app-player',
@@ -31,7 +32,7 @@ export class PlayerComponent implements OnInit {
 
   public ngOnInit(): void {
     this.gameWhoseTurn$.pipe(
-      tap((whoseTurn) => this.charactersTurn = whoseTurn === 'Player' ? true : false),
+      tap((whoseTurn) => this.charactersTurn = whoseTurn === CharacterType.PLAYER ? true : false),
     ).subscribe();
   }
 
