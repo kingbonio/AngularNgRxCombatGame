@@ -10,6 +10,8 @@ import { delay, filter, Observable, switchMap, tap } from 'rxjs';
 import { attackPlayer } from '../state/game.actions';
 import { CharacterType } from '../../shared/types/characters';
 
+export const TAKE_TURN_DELAY: number = 1500;
+
 @Component({
   selector: 'app-enemy',
   templateUrl: './enemy.component.html',
@@ -23,17 +25,19 @@ export class EnemyComponent implements OnInit {
   public readonly gameWhoseTurn$: Observable<CharacterType> = this.store.select(selectInteractionsWhoseTurn);
   public readonly gameCompleted$: Observable<boolean> = this.store.select(selectGameCompleted);
 
-  private takeTurnDelay: number = 1500;
-
   public charactersTurn: boolean = false;
 
   public ngOnInit(): void {
     this.gameWhoseTurn$.pipe(
       tap((whoseTurn) => this.charactersTurn = whoseTurn === CharacterType.ENEMY ? true : false),
       filter((whoseTurn) => whoseTurn === CharacterType.ENEMY),
-      delay(this.takeTurnDelay),
-      tap((whoseTurn) => {
-        this.takeTurn();
+      switchMap(() => this.enemyHealth$),
+      delay(TAKE_TURN_DELAY),
+      tap((enemyHealth) => {
+        if (!this.isDead(enemyHealth)) {
+          console.log("Enemy taking turn");
+          this.takeTurn();
+        }
     })).subscribe();
   }
 
