@@ -32,13 +32,10 @@ export class EnemyComponent implements OnInit {
       tap((whoseTurn) => this.charactersTurn = whoseTurn === CharacterType.ENEMY ? true : false),
       filter((whoseTurn) => whoseTurn === CharacterType.ENEMY),
       switchMap(() => this.enemyHealth$),
+      filter((enemyHealth) => !this.isDead(enemyHealth)),
       delay(TAKE_TURN_DELAY),
-      tap((enemyHealth) => {
-        if (!this.isDead(enemyHealth)) {
-          console.log("Enemy taking turn");
-          this.takeTurn();
-        }
-    })).subscribe();
+      tap(() => this.takeTurn())
+    ).subscribe();
   }
 
   public takeTurn(): void {
