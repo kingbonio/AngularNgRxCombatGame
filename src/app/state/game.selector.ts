@@ -27,6 +27,7 @@ export interface IGame {
   enemy: IEnemy;
   interactions: IInteractions;
   enemiesVanquished: number;
+  highScore: number;
   complete: boolean;
 }
 
@@ -47,6 +48,7 @@ export const initialState: IGameState = {
       whoseTurn: CharacterType.PLAYER
     },
     enemiesVanquished: 0,
+    highScore: 0,
     complete: false
   },
 };
@@ -65,6 +67,11 @@ export const selectGameCompleted = createSelector(
 export const selectEnemiesVanquished = createSelector(
   selectGameState,
   (state: IGameState) => state.game.enemiesVanquished
+)
+
+export const selectHighScore = createSelector(
+  selectGameState,
+  (state: IGameState) => state.game.highScore
 )
 
 

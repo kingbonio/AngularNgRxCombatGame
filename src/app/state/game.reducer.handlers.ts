@@ -5,9 +5,13 @@ import { getActionText, takeHealthPotion } from '../util/reducer.helpers';
 import { enemyInitialState, IGame, IGameState, initialState, IPlayer } from './game.selector';
 
 export class GameReducerHandlers {
-  public static getInitialState(): IGameState {
+  public static getInitialState(state: IGameState): IGameState {
     return {
       ...initialState,
+      game: {
+        ...initialState.game,
+        highScore: state.game.highScore,
+      }
     };
   }
 
@@ -73,6 +77,7 @@ export class GameReducerHandlers {
 
   public static selectNewEnemy(state: IGameState): IGameState {
     console.log("Reducer - selecting new enemy");
+    const newEnemiesVanquished = state.game.enemiesVanquished + 1;
     return {
       game: {
         ...state.game,
@@ -82,7 +87,8 @@ export class GameReducerHandlers {
           whoseTurn: CharacterType.PLAYER,
         },
         complete: false,
-        enemiesVanquished: state.game.enemiesVanquished + 1
+        enemiesVanquished: newEnemiesVanquished,
+        highScore: newEnemiesVanquished > state.game.highScore ? newEnemiesVanquished : state.game.highScore,
       },
     };
   }

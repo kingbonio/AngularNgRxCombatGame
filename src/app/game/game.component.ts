@@ -3,7 +3,7 @@ import { Store } from '@ngrx/store';
 import { resetGame } from '../state/game.actions';
 import { Observable } from 'rxjs';
 import {
-  selectEnemiesVanquished,
+  selectEnemiesVanquished, selectHighScore,
   selectInteractionsLastAction,
   selectInteractionsWhoseTurn
 } from '../state/game.selector';
@@ -22,6 +22,7 @@ export class GameComponent implements OnInit {
   public gameWhoseTurn$: Observable<string> = this.store.select(selectInteractionsWhoseTurn);
   public gameLastAction$: Observable<string> = this.store.select(selectInteractionsLastAction);
   public enemiesVanquished$: Observable<number> = this.store.select(selectEnemiesVanquished);
+  public highScore$: Observable<number> = this.store.select(selectHighScore);
 
   public ngOnInit(): void {
 

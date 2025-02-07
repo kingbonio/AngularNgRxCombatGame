@@ -26,7 +26,8 @@
 
   <div class="footer">
     <div class="score">
-      <span class="score-number">{{ enemiesVanquished$ | async }}</span> enemies vanquished
+      <div><span class="score-number">{{ enemiesVanquished$ | async }}</span> enemies vanquished</div>
+      <div>High score: {{ highScore$ | async }}</div>
     </div>
 
     <button class="restart-game" (click)="restart()">Restart Game</button>

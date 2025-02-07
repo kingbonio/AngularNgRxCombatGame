@@ -6,7 +6,7 @@ import { GameReducerHandlers } from './game.reducer.handlers';
 export const gameReducer = createReducer(
   initialState,
   on(resetGame, (state) => {
-    return GameReducerHandlers.getInitialState();
+    return GameReducerHandlers.getInitialState(state);
   }),
   on(heal, (state) => {
     return GameReducerHandlers.playerHeal(state);
