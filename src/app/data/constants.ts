@@ -15,7 +15,7 @@ export const NORMAL_ENEMY = {
   health: 30,
 }
 export const BOSS_ENEMY = {
-  name: 'Heavy Guard',
+  name: 'Ancient Guardian',
   type: EnemyType.BOSS,
-  health: 50,
+  health: 60,
 }
