@@ -1,3 +1,3 @@
-* Stop intitial turn going to monster
-* Block further actions if gameCompleted is true
 * Remove character's turn text if gameCompleted is true
+* Add animation for attacks
+* Add animations for HP/Potion number changes

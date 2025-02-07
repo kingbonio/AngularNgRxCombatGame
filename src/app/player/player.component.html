@@ -17,7 +17,7 @@
     <div class="actions">
       <button [disabled]="isDead(playerHealth$ | async) || ((gameWhoseTurn$ | async) !== 'Player') || (gameCompleted$ | async)" (click)="attackEnemy()">Attack </button>
 
-      <button [disabled]="isDead(playerHealth$ | async) || ((gameWhoseTurn$ | async) !== 'Player') || (gameCompleted$ | async)" (click)="heal()">Heal</button>
+      <button [disabled]="isDead(playerHealth$ | async) || ((gameWhoseTurn$ | async) !== 'Player') || (gameCompleted$ | async) || !(playerHealthPotions$ | async)" (click)="heal()">Heal</button>
     </div>
   </div>
 </div>
