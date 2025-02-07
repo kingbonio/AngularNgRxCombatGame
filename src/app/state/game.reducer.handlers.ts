@@ -1,8 +1,20 @@
 import { CharacterType } from '../../shared/types/characters';
-import { DEFAULT_MAX_ENEMY_DAMAGE, DEFAULT_MAX_PLAYER_DAMAGE } from '../data/constants';
+import {
+  BOSS_FREQUENCY,
+  DEFAULT_MAX_ENEMY_DAMAGE,
+  DEFAULT_MAX_PLAYER_DAMAGE,
+  FREE_POTIONS_AFTER_BOSS
+} from '../data/constants';
 import { calculatePlayerDamage } from '../util/combat-rules';
 import { getActionText, takeHealthPotion } from '../util/reducer.helpers';
-import { enemyInitialState, IGame, IGameState, initialState, IPlayer } from './game.selector';
+import {
+  normalEnemyInitialState,
+  IGame,
+  IGameState,
+  initialState,
+  IPlayer,
+  bossEnemyInitialState
+} from './game.selector';
 
 export class GameReducerHandlers {
   public static getInitialState(state: IGameState): IGameState {
@@ -78,12 +90,19 @@ export class GameReducerHandlers {
   public static selectNewEnemy(state: IGameState): IGameState {
     console.log("Reducer - selecting new enemy");
     const newEnemiesVanquished = state.game.enemiesVanquished + 1;
+    const bossRound = newEnemiesVanquished % BOSS_FREQUENCY === 0;
+    const bossRoundCompleted = state.game.enemiesVanquished % BOSS_FREQUENCY === 0 && state.game.enemiesVanquished !== 0;
+    const newEnemy = bossRound ? bossEnemyInitialState : normalEnemyInitialState;
     return {
       game: {
         ...state.game,
-        enemy: enemyInitialState,
+        player: {
+          ...state.game.player,
+          healthPotions: bossRoundCompleted ? state.game.player.healthPotions + FREE_POTIONS_AFTER_BOSS : state.game.player.healthPotions,
+        },
+        enemy: newEnemy,
         interactions: {
-          lastAction: `You encounter an Evil Spirit`,
+          lastAction: `You encounter an ${newEnemy.name}`,
           whoseTurn: CharacterType.PLAYER,
         },
         complete: false,

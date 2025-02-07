@@ -1,5 +1,12 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { CharacterType } from '../../shared/types/characters';
+import {
+  BOSS_ENEMY,
+  NORMAL_ENEMY,
+  PLAYER_INITIAL_HEALTH,
+  PLAYER_INITIAL_HEALTH_POTION_COUNT,
+  PLAYER_NAME
+} from "../data/constants";
 
 export interface IPlayer {
   name: string;
@@ -12,10 +19,9 @@ export interface IEnemy {
   name: string;
 }
 
-export const enemyInitialState: IEnemy = {
-  name: 'Evil Spirit',
-  health: 30,
-}
+export const normalEnemyInitialState: IEnemy = NORMAL_ENEMY;
+
+export const bossEnemyInitialState: IEnemy = BOSS_ENEMY;
 
 export interface IInteractions {
   lastAction: string;
@@ -38,13 +44,13 @@ export interface IGameState {
 export const initialState: IGameState = {
   game: {
     player: {
-      name: 'Sir Galahad',
-      health: 100,
-      healthPotions: 3,
+      name: PLAYER_NAME,
+      health: PLAYER_INITIAL_HEALTH,
+      healthPotions: PLAYER_INITIAL_HEALTH_POTION_COUNT,
     },
-    enemy: enemyInitialState,
+    enemy: normalEnemyInitialState,
     interactions: {
-      lastAction: 'You encounter an Evil Spirit',
+      lastAction: `You encounter an ${normalEnemyInitialState.name}`,
       whoseTurn: CharacterType.PLAYER
     },
     enemiesVanquished: 0,
