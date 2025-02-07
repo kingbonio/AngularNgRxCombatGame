@@ -1,5 +1,5 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { CharacterType } from '../../shared/types/characters';
+import {CharacterType, EnemyType} from '../../shared/types/characters';
 import {
   BOSS_ENEMY,
   NORMAL_ENEMY,
@@ -16,6 +16,7 @@ export interface IPlayer {
 
 export interface IEnemy {
   health: number;
+  type: EnemyType;
   name: string;
 }
 
@@ -148,3 +149,8 @@ export const selectEnemyNameState = createSelector(
   selectEnemyState,
   (state: IEnemy) => state.name
 );
+
+export const selectEnemyTypeState = createSelector(
+  selectEnemyState,
+  (state: IEnemy) => state.type
+)

@@ -9,7 +9,13 @@
   }
 
   .character-image {
-    background-image: url("../../assets/images/enemy.png");
+    &.boss {
+      background-image: url("../../assets/images/boss.png");
+    }
+    &.normal {
+      background-image: url("../../assets/images/enemy.png");
+    }
+
     background-repeat: no-repeat;
     width: 400px;
     height: 400px;
