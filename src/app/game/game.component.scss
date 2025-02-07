@@ -10,21 +10,24 @@
 
   .action-information {
     position: relative;
-    min-width: 200px;
+    min-width: 300px;
+    padding: 20px;
 
     .information-container {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 150px;
+      width: 300px;
       text-align: center;
-      .whose-turn {
-        margin: 20px;
-      }
 
       .last-action-text {
-        margin: 20px;
+        padding: 20px;
+        font-size: larger;
+      }
+
+      .whose-turn {
+        padding: 20px;
       }
     }
   }
