@@ -28,13 +28,37 @@
 
       .whose-turn {
         padding: 20px;
+        display: flex;
+        justify-content: space-between;
+
+        .whose-turn-text {
+          height: 50px;
+          line-height: 50px;
+        }
+
+        .whose-turn-arrow {
+          width: 50px;
+
+          img {
+            width: 100%;
+          }
+        }
       }
     }
   }
 }
 
-.score {
-  .score-number {
-    font-size: xxx-large;
+.footer {
+  display: flex;
+  justify-content: space-between;
+
+  .score {
+    .score-number {
+      font-size: xxx-large;
+    }
+  }
+
+  .restart-game {
+
   }
 }

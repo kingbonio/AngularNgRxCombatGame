@@ -1,6 +1,6 @@
 .character-box {
-  width: 500px;
-  height: 600px;
+  width: 400px;
+  height: 550px;
   border: solid black 1px;
 
   &.characters-turn {
@@ -13,7 +13,7 @@
     background-repeat: no-repeat;
     width: 400px;
     height: 400px;
-    margin: auto;
+    border-bottom: solid black 1px;
 
     .dead-overlay {
       width: 100%;

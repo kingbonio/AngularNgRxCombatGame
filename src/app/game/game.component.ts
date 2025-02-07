@@ -7,6 +7,7 @@ import {
   selectInteractionsLastAction,
   selectInteractionsWhoseTurn
 } from '../state/game.selector';
+import {CharacterType} from "../../shared/types/characters";
 
 @Component({
   selector: 'app-game',
@@ -15,6 +16,8 @@ import {
 })
 export class GameComponent implements OnInit {
   private store: Store = inject(Store);
+
+  public characterType = CharacterType;
 
   public gameWhoseTurn$: Observable<string> = this.store.select(selectInteractionsWhoseTurn);
   public gameLastAction$: Observable<string> = this.store.select(selectInteractionsLastAction);

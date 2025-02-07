@@ -8,7 +8,13 @@
         </div>
         <hr />
         <div class="whose-turn">
-          {{ gameWhoseTurn$ | async }}'s turn
+          <div class="whose-turn-arrow">
+            <img *ngIf="(gameWhoseTurn$ | async) === characterType.ENEMY" alt="left" src="assets/images/svgs/arrow-left.svg" />
+          </div>
+          <div class="whose-turn-text">{{ gameWhoseTurn$ | async }}'s turn</div>
+          <div class="whose-turn-arrow">
+            <img *ngIf="(gameWhoseTurn$ | async) === characterType.PLAYER" alt="left" src="assets/images/svgs/arrow-right.svg" />
+          </div>
         </div>
       </div>
     </div>
@@ -18,9 +24,11 @@
 
   <hr />
 
-  <div class="score">
-    <span class="score-number">{{ enemiesVanquished$ | async }}</span> enemies vanquished
-  </div>
+  <div class="footer">
+    <div class="score">
+      <span class="score-number">{{ enemiesVanquished$ | async }}</span> enemies vanquished
+    </div>
 
-  <button (click)="restart()">Restart Game</button>
+    <button class="restart-game" (click)="restart()">Restart Game</button>
+  </div>
 </div>
