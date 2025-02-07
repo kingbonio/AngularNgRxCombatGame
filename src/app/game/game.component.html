@@ -17,5 +17,9 @@
 
   <hr />
 
+  <div class="score">
+    <span class="score-number">{{ enemiesVanquished$ | async }}</span> enemies vanquished
+  </div>
+
   <button (click)="restart()">Restart Game</button>
 </div>

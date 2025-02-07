@@ -10,7 +10,7 @@
 
   .action-information {
     position: relative;
-    width: 200px;
+    min-width: 200px;
 
     .information-container {
       position: absolute;
@@ -27,5 +27,11 @@
         margin: 20px;
       }
     }
+  }
+}
+
+.score {
+  .score-number {
+    font-size: xxx-large;
   }
 }

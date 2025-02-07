@@ -12,6 +12,11 @@ export interface IEnemy {
   name: string;
 }
 
+export const enemyInitialState: IEnemy = {
+  name: 'Evil Spirit',
+  health: 30,
+}
+
 export interface IInteractions {
   lastAction: string;
   whoseTurn: CharacterType;
@@ -21,6 +26,7 @@ export interface IGame {
   player: IPlayer;
   enemy: IEnemy;
   interactions: IInteractions;
+  enemiesVanquished: number;
   complete: boolean;
 }
 
@@ -35,14 +41,12 @@ export const initialState: IGameState = {
       health: 100,
       healthPotions: 3,
     },
-    enemy: {
-      name: 'Evil Spirit',
-      health: 100,
-    },
+    enemy: enemyInitialState,
     interactions: {
       lastAction: 'You encounter an Evil Spirit',
       whoseTurn: CharacterType.PLAYER
     },
+    enemiesVanquished: 0,
     complete: false
   },
 };
@@ -57,6 +61,11 @@ export const selectGameCompleted = createSelector(
   selectGameState,
   (state: IGameState) => state.game.complete
 );
+
+export const selectEnemiesVanquished = createSelector(
+  selectGameState,
+  (state: IGameState) => state.game.enemiesVanquished
+)
 
 
 /**

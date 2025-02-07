@@ -1,63 +1,89 @@
-import { CharacterType } from "../../shared/types/characters";
-import { calculatePlayerDamage } from "../util/combat-rules";
-import { getActionText, takeHealthPotion } from "../util/reducer.helpers";
-import { IGame, IGameState, initialState, IPlayer } from "./game.selector"
+import { CharacterType } from '../../shared/types/characters';
+import { DEFAULT_MAX_ENEMY_DAMAGE, DEFAULT_MAX_PLAYER_DAMAGE } from '../data/constants';
+import { calculatePlayerDamage } from '../util/combat-rules';
+import { getActionText, takeHealthPotion } from '../util/reducer.helpers';
+import { enemyInitialState, IGame, IGameState, initialState, IPlayer } from './game.selector';
 
 export class GameReducerHandlers {
   public static getInitialState(): IGameState {
     return {
-      ...initialState
-    }
+      ...initialState,
+    };
   }
 
   public static playerHeal(state: IGameState): IGameState {
+    console.log("Reducer -player healing");
     return {
       game: {
         ...state.game,
         player: takeHealthPotion(state.game.player),
         interactions: {
-          lastAction: "Player healed",
-          whoseTurn: CharacterType.ENEMY
-        }
-      }
-    }
+          lastAction: 'Player healed',
+          whoseTurn: CharacterType.ENEMY,
+        },
+      },
+    };
   }
 
   public static attackPlayer(state: IGameState): IGameState {
-    const damageTaken = calculatePlayerDamage(30);
-    const playerHealth = (state.game.player.health - damageTaken < 0) ? 0 : state.game.player.health - damageTaken;
+    console.log("Reducer - attacking player");
+    const damageTaken = calculatePlayerDamage(DEFAULT_MAX_ENEMY_DAMAGE);
+    const playerHealth =
+      state.game.player.health - damageTaken < 0
+        ? 0
+        : state.game.player.health - damageTaken;
     return {
       game: {
         ...state.game,
         player: {
           ...state.game.player,
-          health: playerHealth
+          health: playerHealth,
         },
         interactions: {
           lastAction: getActionText('Player', damageTaken, playerHealth <= 0),
-          whoseTurn: CharacterType.PLAYER
+          whoseTurn: CharacterType.PLAYER,
         },
-        complete: playerHealth <= 0
-      }
-    }
+        complete: playerHealth <= 0,
+      },
+    };
   }
 
   public static takeDamageEnemy(state: IGameState): IGameState {
-    const damageTaken = calculatePlayerDamage(30);
-    const enemyHealth = (state.game.enemy.health - damageTaken < 0) ? 0 : state.game.enemy.health - damageTaken;
+    const damageTaken = calculatePlayerDamage(DEFAULT_MAX_PLAYER_DAMAGE);
+    const enemyHealth =
+    state.game.enemy.health - damageTaken < 0
+    ? 0
+    : state.game.enemy.health - damageTaken;
+    console.log("Reducer - enemy taking damage", damageTaken, enemyHealth);
     return {
       game: {
         ...state.game,
         enemy: {
           ...state.game.enemy,
-          health: enemyHealth
+          health: enemyHealth,
         },
         interactions: {
           lastAction: `Enemy took ${damageTaken} damage`,
-          whoseTurn: CharacterType.ENEMY
+          whoseTurn: CharacterType.ENEMY,
         },
-        complete: enemyHealth <= 0
+        complete: false,
       },
-    }
+    };
+  }
+
+  public static selectNewEnemy(state: IGameState): IGameState {
+    console.log("Reducer - selecting new enemy");
+    return {
+      game: {
+        ...state.game,
+        enemy: enemyInitialState,
+        interactions: {
+          lastAction: `You encounter an Evil Spirit`,
+          whoseTurn: CharacterType.PLAYER,
+        },
+        complete: false,
+        enemiesVanquished: state.game.enemiesVanquished + 1
+      },
+    };
   }
 }

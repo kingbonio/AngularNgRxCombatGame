@@ -1,19 +1,28 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { resetGame } from '../state/game.actions';
 import { Observable } from 'rxjs';
-import { selectInteractionsLastAction, selectInteractionsWhoseTurn } from '../state/game.selector';
+import {
+  selectEnemiesVanquished,
+  selectInteractionsLastAction,
+  selectInteractionsWhoseTurn
+} from '../state/game.selector';
 
 @Component({
   selector: 'app-game',
   templateUrl: './game.component.html',
   styleUrls: ['./game.component.scss']
 })
-export class GameComponent {
+export class GameComponent implements OnInit {
   private store: Store = inject(Store);
 
   public gameWhoseTurn$: Observable<string> = this.store.select(selectInteractionsWhoseTurn);
   public gameLastAction$: Observable<string> = this.store.select(selectInteractionsLastAction);
+  public enemiesVanquished$: Observable<number> = this.store.select(selectEnemiesVanquished);
+
+  public ngOnInit(): void {
+
+  }
 
   public restart(): void {
     this.store.dispatch(resetGame())

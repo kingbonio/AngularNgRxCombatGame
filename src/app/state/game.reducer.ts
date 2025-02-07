@@ -1,5 +1,5 @@
 import { createReducer, on } from '@ngrx/store';
-import { attackPlayer as attackPlayer, heal, takeDamageEnemy, resetGame } from './game.actions';
+import { attackPlayer as attackPlayer, heal, takeDamageEnemy, resetGame, selectNewEnemy } from './game.actions';
 import { initialState } from './game.selector';
 import { GameReducerHandlers } from './game.reducer.handlers';
 
@@ -16,5 +16,8 @@ export const gameReducer = createReducer(
   }),
   on(takeDamageEnemy, (state) => {
     return GameReducerHandlers.takeDamageEnemy(state);
+  }),
+  on(selectNewEnemy, (state) => {
+    return GameReducerHandlers.selectNewEnemy(state);
   })
 );

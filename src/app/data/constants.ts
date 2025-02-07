@@ -1,0 +1,2 @@
+export const DEFAULT_MAX_ENEMY_DAMAGE = 30;
+export const DEFAULT_MAX_PLAYER_DAMAGE = 30;
