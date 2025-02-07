@@ -7,7 +7,9 @@
     </div>
   </div>
   <div class="information-container">
-    <div>Name: {{ enemyName$ | async }}</div>
-    <div>Health: <span [ngClass]="charactersTurn ? 'highlight-text' : ''">{{ enemyHealth$ | async }}</span></div>
+    <div class="name-text">Name: {{ enemyName$ | async }}</div>
+    <div class="character-stats">
+      <div class="health-text">Health: <span [ngClass]="charactersTurn ? 'highlight-text' : ''">{{ enemyHealth$ | async }}</span></div>
+    </div>
   </div>
 </div>

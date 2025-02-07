@@ -36,6 +36,17 @@
 
 .information-container {
   padding: 20px;
+
+  .name-text {
+    padding-bottom: 15px;
+    font-size: 1.2rem;
+  }
+
+  .character-stats {
+    padding-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+  }
 }
 
 .highlight-text {

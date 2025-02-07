@@ -37,8 +37,25 @@
 .information-container {
   padding: 20px;
 
-  .actions {
+  .name-text {
+    padding-bottom: 15px;
+    font-size: 1.2rem;
+  }
 
+  .character-stats {
+    padding-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: space-between;
+
+    button {
+      width: 60px;
+      padding: 10px;
+    }
   }
 }
 
