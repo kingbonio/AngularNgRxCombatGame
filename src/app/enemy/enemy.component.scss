@@ -49,12 +49,31 @@
   }
 
   .character-stats {
-    padding-bottom: 15px;
     display: flex;
     justify-content: space-between;
+    padding-bottom: 15px;
   }
 }
 
 .highlight-text {
   color: red;
+}
+
+.animated-text {
+  animation-name: highlight-number;
+  animation-duration: 3s;
+  animation-iteration-count: 1;
+}
+
+
+@keyframes highlight-number {
+  from {
+    translate: 0 0;
+    scale: 100% 1;
+  }
+
+  to {
+    translate: 0 -10vw;
+    scale: 200% 200%;
+  }
 }

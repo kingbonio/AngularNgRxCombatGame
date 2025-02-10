@@ -6,7 +6,7 @@ import {
   FREE_POTIONS_AFTER_BOSS
 } from '../data/constants';
 import { calculatePlayerDamage } from '../util/combat-rules';
-import { getActionText, takeHealthPotion } from '../util/reducer.helpers';
+import {getActionText, getPlayerHealAmount, takeHealthPotion} from '../util/reducer.helpers';
 import {
   normalEnemyInitialState,
   IGame,
@@ -32,8 +32,10 @@ export class GameReducerHandlers {
     return {
       game: {
         ...state.game,
-        player: takeHealthPotion(state.game.player),
+        player: takeHealthPotion(state.game.player, getPlayerHealAmount(state.game.player)),
         interactions: {
+          damageTaken: 0,
+          healthApplied: 0,
           lastAction: 'Player healed',
           whoseTurn: CharacterType.ENEMY,
         },
@@ -56,6 +58,8 @@ export class GameReducerHandlers {
           health: playerHealth,
         },
         interactions: {
+          damageTaken: damageTaken,
+          healthApplied: 0,
           lastAction: getActionText('Player', damageTaken, playerHealth <= 0),
           whoseTurn: CharacterType.PLAYER,
         },
@@ -79,6 +83,8 @@ export class GameReducerHandlers {
           health: enemyHealth,
         },
         interactions: {
+          damageTaken: damageTaken,
+          healthApplied: 0,
           lastAction: `Enemy took ${damageTaken} damage`,
           whoseTurn: CharacterType.ENEMY,
         },
@@ -102,6 +108,7 @@ export class GameReducerHandlers {
         },
         enemy: newEnemy,
         interactions: {
+          ...state.game.interactions,
           lastAction: `You encounter an ${newEnemy.name}`,
           whoseTurn: CharacterType.PLAYER,
         },

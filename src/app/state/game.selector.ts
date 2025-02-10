@@ -26,6 +26,8 @@ export const bossEnemyInitialState: IEnemy = BOSS_ENEMY;
 
 export interface IInteractions {
   lastAction: string;
+  damageTaken: number;
+  healthApplied: number;
   whoseTurn: CharacterType;
 }
 
@@ -52,6 +54,8 @@ export const initialState: IGameState = {
     enemy: normalEnemyInitialState,
     interactions: {
       lastAction: `You encounter an ${normalEnemyInitialState.name}`,
+      healthApplied: 0,
+      damageTaken: 0,
       whoseTurn: CharacterType.PLAYER
     },
     enemiesVanquished: 0,
@@ -99,6 +103,16 @@ export const selectInteractionsLastAction = createSelector(
 export const selectInteractionsWhoseTurn = createSelector(
   selectInteractions,
   (state: IInteractions) => state.whoseTurn
+)
+export const selectLastChangeInHealth = createSelector(
+  selectInteractions,
+  (state: IInteractions) => {
+    return {
+      healthApplied: state.healthApplied,
+      damageTaken: state.damageTaken,
+      whoseTurn: state.whoseTurn
+    }
+  }
 )
 
 
