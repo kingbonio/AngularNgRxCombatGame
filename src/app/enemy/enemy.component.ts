@@ -38,13 +38,15 @@ export class EnemyComponent implements OnInit {
 
   public charactersTurn: boolean = false;
   public enemyType = EnemyType;
-  public animateHealth: boolean = false;
   public healthChangeType: HealthChangeTypes = HealthChangeTypes.DEFAULT;
   public healthChangeText: string = '';
 
   public ngOnInit(): void {
 
     this.enemyHealth$.pipe(
+      switchMap(() => this.gameWhoseTurn$),
+      // This would be useful, needs fixing
+      filter((whoseTurn) => whoseTurn === CharacterType.ENEMY),
       switchMap(() => this.lastChangeInHealth$)).subscribe((lastChanges: IChangeInHealth) => {
       this.triggerHealthChangeAnimation(lastChanges);
     });
@@ -66,52 +68,15 @@ export class EnemyComponent implements OnInit {
         );
       }
     });
-
-    // this.enemyHealth$.pipe(
-    //   filter((enemyHealth) => !this.isDead(enemyHealth)),
-    // ).subscribe();
-
-    // this.gameWhoseTurn$
-    //   .pipe(
-    //     filter((whoseTurn) => whoseTurn === CharacterType.ENEMY),
-    //     tap((whoseTurn) => {
-    //       console.log('Whose turn? ', whoseTurn);
-    //       return (this.charactersTurn = whoseTurn === CharacterType.ENEMY);
-    //     }),
-    //     switchMap(() => this.enemyHealth$),
-    //     filter((enemyHealth) => !this.isDead(enemyHealth)),
-    //     // TODO This is pretty caca
-    //     tap((enemyHealth) => {
-    //       if (this.isDead(enemyHealth)) {
-    //         console.log('Will select new enemy', enemyHealth);
-    //         setTimeout(
-    //           () => this.store.dispatch(selectNewEnemy()),
-    //           TAKE_TURN_DELAY
-    //         );
-    //       } else {
-    //         console.log('Will attack player', enemyHealth);
-    //         // TODO Enemy is attacking after being spawned for some reason
-    //         setTimeout(
-    //           () => this.store.dispatch(attackPlayer()),
-    //           TAKE_TURN_DELAY
-    //         );
-    //       }
-    //     })
-    //   )
-    //   .subscribe();
   }
 
   public triggerHealthChangeAnimation(healthChanges: IChangeInHealth): void {
-    // Check if damage received, missed or healed
-    // Update colour of text to match type
-    // Update text to match action type
-
     if (healthChanges.healthApplied !== null) {
       this.healthChangeType = HealthChangeTypes.HEAL;
-      this.healthChangeText = `+${healthChanges.healthApplied}`;
+      this.healthChangeText = `+ ${healthChanges.healthApplied}`;
     } else if (healthChanges.damageTaken !== null) {
       this.healthChangeType = HealthChangeTypes.DAMAGE;
-      this.healthChangeText = `-${healthChanges.damageTaken}`;
+      this.healthChangeText = `- ${healthChanges.damageTaken}`;
     } else if (healthChanges.damageTaken === 0) {
       this.healthChangeType = HealthChangeTypes.MISS;
       this.healthChangeText = 'Missed';
@@ -120,12 +85,10 @@ export class EnemyComponent implements OnInit {
       this.healthChangeText = '';
     }
 
-    this.animateHealth = true;
-    console.log("Starting animation");
     setTimeout(() => {
-      console.log("Ending animation");
-      this.animateHealth = false;
-    }, 2000);
+      this.healthChangeType = HealthChangeTypes.DEFAULT;
+      this.healthChangeText = '';
+    }, TAKE_TURN_DELAY);
   }
 
   // TODO Figure out a way to do this without calling methods all the time

@@ -52,31 +52,36 @@
     display: flex;
     justify-content: space-between;
     padding-bottom: 15px;
+    .health-text {
+      .health-container {
+        display: inline;
+        position: absolute;
+        padding-left: 2px;
 
-    .heal {
-      color: green;
-    }
+        .heal,.damage,.miss {
+          position: relative;
+          left: 15px;
+          top: -20px;
+          animation-duration: 1.5s;
+          animation-iteration-count: 1;
+          animation-name: highlight-number;
+        }
 
-    .damage {
-      color: red;
-    }
+        .heal {
+          color: green;
+        }
 
-    .miss {
-      color: black;
+        .damage {
+          color: red;
+        }
+
+        .miss {
+          color: black;
+        }
+      }
     }
   }
 }
-
-.highlight-text {
-  color: red;
-}
-
-.animated-text {
-  animation-name: highlight-number;
-  animation-duration: 3s;
-  animation-iteration-count: 1;
-}
-
 
 @keyframes highlight-number {
   from {
@@ -85,7 +90,7 @@
   }
 
   to {
-    translate: 0 -10vw;
+    translate: 0 -5vw;
     scale: 200% 200%;
   }
 }

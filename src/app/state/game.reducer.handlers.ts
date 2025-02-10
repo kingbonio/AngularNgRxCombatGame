@@ -110,6 +110,8 @@ export class GameReducerHandlers {
         enemy: newEnemy,
         interactions: {
           ...state.game.interactions,
+          damageTaken: null,
+          healthApplied: null,
           lastAction: `You encounter an ${newEnemy.name}`,
           whoseTurn: CharacterType.PLAYER,
         },
