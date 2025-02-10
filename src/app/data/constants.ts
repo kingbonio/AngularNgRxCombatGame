@@ -1,5 +1,6 @@
 import {EnemyType} from "../../shared/types/characters";
 
+export const TAKE_TURN_DELAY: number = 1500;
 export const MAX_ENEMY_DAMAGE = 30;
 export const MAX_PLAYER_DAMAGE = 30;
 export const BOSS_FREQUENCY = 5;

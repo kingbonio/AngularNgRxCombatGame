@@ -11,11 +11,11 @@
     <div class="name-text">Name: {{ enemyName$ | async }}</div>
     <div class="character-stats">
       <div class="health-text">Health:
-        <div class="health container">
+        <div class="health-container">
           <span [ngClass]="charactersTurn ? 'highlight-text' : ''">{{ enemyHealth$ | async }}</span>
-          <span class="animated-text">{{ enemyHealth$ | async }}</span>
+          <span [ngClass]="healthChangeType">{{ healthChangeText }}</span>
         </div>
-<!--      <span class="animated-text">TESTING</span>-->
+      <span class="animated-text">TESTING</span>
     </div>
   </div>
 </div>

@@ -29,13 +29,14 @@ export class GameReducerHandlers {
 
   public static playerHeal(state: IGameState): IGameState {
     console.log("Reducer -player healing");
+    const healAmount: number = getPlayerHealAmount(state.game.player);
     return {
       game: {
         ...state.game,
-        player: takeHealthPotion(state.game.player, getPlayerHealAmount(state.game.player)),
+        player: takeHealthPotion(state.game.player, healAmount),
         interactions: {
-          damageTaken: 0,
-          healthApplied: 0,
+          damageTaken: null,
+          healthApplied: healAmount,
           lastAction: 'Player healed',
           whoseTurn: CharacterType.ENEMY,
         },
@@ -59,7 +60,7 @@ export class GameReducerHandlers {
         },
         interactions: {
           damageTaken: damageTaken,
-          healthApplied: 0,
+          healthApplied: null,
           lastAction: getActionText('Player', damageTaken, playerHealth <= 0),
           whoseTurn: CharacterType.PLAYER,
         },
@@ -84,7 +85,7 @@ export class GameReducerHandlers {
         },
         interactions: {
           damageTaken: damageTaken,
-          healthApplied: 0,
+          healthApplied: null,
           lastAction: `Enemy took ${damageTaken} damage`,
           whoseTurn: CharacterType.ENEMY,
         },

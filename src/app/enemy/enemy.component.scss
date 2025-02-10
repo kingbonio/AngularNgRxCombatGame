@@ -52,6 +52,18 @@
     display: flex;
     justify-content: space-between;
     padding-bottom: 15px;
+
+    .heal {
+      color: green;
+    }
+
+    .damage {
+      color: red;
+    }
+
+    .miss {
+      color: black;
+    }
   }
 }
 
