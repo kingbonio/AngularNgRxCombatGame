@@ -12,13 +12,8 @@ import {combineLatest, delay, distinctUntilChanged, filter, forkJoin, map, Obser
 import { attackPlayer, selectNewEnemy } from '../state/game.actions';
 import {CharacterType, EnemyType} from '../../shared/types/characters';
 import {TAKE_TURN_DELAY} from "../data/constants";
+import {HealthChangeTypes} from "../../shared/types/health";
 
-export enum HealthChangeTypes {
-  HEAL = 'heal',
-  DAMAGE = 'damage',
-  MISS = 'miss',
-  DEFAULT = '',
-}
 
 @Component({
   selector: 'app-enemy',
@@ -72,12 +67,12 @@ export class EnemyComponent implements OnInit {
     if (healthChanges.healthApplied !== null) {
       this.healthChangeType = HealthChangeTypes.HEAL;
       this.healthChangeText = `+ ${healthChanges.healthApplied}`;
-    } else if (healthChanges.damageTaken !== null) {
-      this.healthChangeType = HealthChangeTypes.DAMAGE;
-      this.healthChangeText = `- ${healthChanges.damageTaken}`;
     } else if (healthChanges.damageTaken === 0) {
       this.healthChangeType = HealthChangeTypes.MISS;
       this.healthChangeText = 'Missed';
+    } else if (healthChanges.damageTaken !== null) {
+      this.healthChangeType = HealthChangeTypes.DAMAGE;
+      this.healthChangeText = `- ${healthChanges.damageTaken}`;
     } else {
       this.healthChangeType = HealthChangeTypes.DEFAULT;
       this.healthChangeText = '';
@@ -86,6 +81,6 @@ export class EnemyComponent implements OnInit {
     setTimeout(() => {
       this.healthChangeType = HealthChangeTypes.DEFAULT;
       this.healthChangeText = '';
-    }, TAKE_TURN_DELAY);
+    }, 900);
   }
 }

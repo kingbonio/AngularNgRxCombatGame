@@ -12,7 +12,7 @@ import {
 import { heal, attackPlayer, takeDamageEnemy } from '../state/game.actions';
 import { CharacterType } from '../../shared/types/characters';
 import {TAKE_TURN_DELAY} from "../data/constants";
-import {HealthChangeTypes} from "../enemy/enemy.component";
+import {HealthChangeTypes} from "../../shared/types/health";
 
 @Component({
   selector: 'app-player',
@@ -35,7 +35,7 @@ export class PlayerComponent implements OnInit {
 
   public ngOnInit(): void {
     this.gameWhoseTurn$.pipe(
-      tap((whoseTurn) => this.charactersTurn = whoseTurn === CharacterType.PLAYER ? true : false),
+      tap((whoseTurn) => this.charactersTurn = whoseTurn === CharacterType.PLAYER),
     ).subscribe();
 
     this.lastChangeInHealth$.subscribe((healthChangeDetails: IChangeInHealth) => {
@@ -79,6 +79,6 @@ export class PlayerComponent implements OnInit {
     setTimeout(() => {
       this.healthChangeType = HealthChangeTypes.DEFAULT;
       this.healthChangeText = '';
-    }, TAKE_TURN_DELAY);
+    }, 900);
   }
 }
