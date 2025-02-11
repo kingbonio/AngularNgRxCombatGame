@@ -28,13 +28,14 @@ export interface IInteractions {
   lastAction: string;
   damageTaken: number | null;
   healthApplied: number | null;
+  whoseHealthChanged: CharacterType;
   whoseTurn: CharacterType;
 }
 
 export interface IChangeInHealth {
   damageTaken: number | null;
   healthApplied: number | null;
-  whoseTurn: CharacterType;
+  whoseHealthChanged: CharacterType;
 }
 
 export interface IGame {
@@ -62,6 +63,7 @@ export const initialState: IGameState = {
       lastAction: `You encounter an ${normalEnemyInitialState.name}`,
       healthApplied: null,
       damageTaken: null,
+      whoseHealthChanged: CharacterType.PLAYER,
       whoseTurn: CharacterType.PLAYER
     },
     enemiesVanquished: 0,
@@ -116,7 +118,7 @@ export const selectLastChangeInHealth = createSelector(
     return {
       healthApplied: state.healthApplied,
       damageTaken: state.damageTaken,
-      whoseTurn: state.whoseTurn
+      whoseHealthChanged: state.whoseHealthChanged,
     }
   }
 )

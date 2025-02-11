@@ -1,20 +1,8 @@
-import { CharacterType } from '../../shared/types/characters';
-import {
-  BOSS_FREQUENCY,
-  MAX_ENEMY_DAMAGE,
-  MAX_PLAYER_DAMAGE,
-  FREE_POTIONS_AFTER_BOSS
-} from '../data/constants';
-import { calculatePlayerDamage } from '../util/combat-rules';
+import {CharacterType} from '../../shared/types/characters';
+import {BOSS_FREQUENCY, FREE_POTIONS_AFTER_BOSS, MAX_ENEMY_DAMAGE, MAX_PLAYER_DAMAGE} from '../data/constants';
+import {calculatePlayerDamage} from '../util/combat-rules';
 import {getActionText, getPlayerHealAmount, takeHealthPotion} from '../util/reducer.helpers';
-import {
-  normalEnemyInitialState,
-  IGame,
-  IGameState,
-  initialState,
-  IPlayer,
-  bossEnemyInitialState
-} from './game.selector';
+import {bossEnemyInitialState, IGameState, initialState, normalEnemyInitialState} from './game.selector';
 
 export class GameReducerHandlers {
   public static getInitialState(state: IGameState): IGameState {
@@ -38,6 +26,7 @@ export class GameReducerHandlers {
           damageTaken: null,
           healthApplied: healAmount,
           lastAction: 'Player healed',
+          whoseHealthChanged: CharacterType.PLAYER,
           whoseTurn: CharacterType.ENEMY,
         },
       },
@@ -62,6 +51,7 @@ export class GameReducerHandlers {
           damageTaken: damageTaken,
           healthApplied: null,
           lastAction: getActionText('Player', damageTaken, playerHealth <= 0),
+          whoseHealthChanged: CharacterType.PLAYER,
           whoseTurn: CharacterType.PLAYER,
         },
         complete: playerHealth <= 0,
@@ -87,6 +77,7 @@ export class GameReducerHandlers {
           damageTaken: damageTaken,
           healthApplied: null,
           lastAction: `Enemy took ${damageTaken} damage`,
+          whoseHealthChanged: CharacterType.ENEMY,
           whoseTurn: CharacterType.ENEMY,
         },
         complete: false,

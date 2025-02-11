@@ -46,6 +46,35 @@
     padding-bottom: 15px;
     display: flex;
     justify-content: space-between;
+
+    .health-text {
+      .health-container {
+        display: inline;
+        position: absolute;
+        padding-left: 2px;
+
+        .heal,.damage,.miss {
+          position: relative;
+          left: 15px;
+          top: -20px;
+          animation-duration: 1.5s;
+          animation-iteration-count: 1;
+          animation-name: highlight-number;
+        }
+
+        .heal {
+          color: green;
+        }
+
+        .damage {
+          color: red;
+        }
+
+        .miss {
+          color: black;
+        }
+      }
+    }
   }
 
   .actions {
@@ -59,6 +88,14 @@
   }
 }
 
-.highlight-text {
-  color: red;
+@keyframes highlight-number {
+  from {
+    translate: 0 0;
+    scale: 100% 1;
+  }
+
+  to {
+    translate: 0 -5vw;
+    scale: 200% 200%;
+  }
 }

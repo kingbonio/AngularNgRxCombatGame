@@ -10,7 +10,12 @@
   <div class="information-container">
     <div class="name-text">Name: {{ playerName$ | async }}</div>
     <div class="character-stats">
-      <div class="health-text">Health: <span [ngClass]="charactersTurn ? 'highlight-text' : ''">{{ playerHealth$ | async }}</span></div>
+      <div class="health-text">Health:
+        <div class="health-container">
+          <span>{{ playerHealth$ | async }}</span>
+          <div [ngClass]="healthChangeType">{{ healthChangeText }}</div>
+        </div>
+      </div>
       <div class="health-potion-text">Health potions: <span [ngClass]="charactersTurn ? 'highlight-text' : ''">{{ playerHealthPotions$ | async }}</span></div>
     </div>
 
