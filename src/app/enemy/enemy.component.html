@@ -1,7 +1,7 @@
 <div class="character-box" [ngClass]="charactersTurn ? 'characters-turn' : ''">
   <!-- Crap ngClass code -->
   <div class="character-image" [ngClass]="(enemyType$ | async) === enemyType.BOSS ? 'boss' : 'normal'">
-    <div *ngIf="isDead(enemyHealth$ | async)" class="dead-overlay">
+    <div *ngIf="!(isAlive$ | async)" class="dead-overlay">
       <div class="dead-text">
         Dead
       </div>

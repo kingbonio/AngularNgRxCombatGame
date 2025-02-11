@@ -8,7 +8,7 @@ import {
   selectGameCompleted,
   selectInteractionsWhoseTurn, selectLastChangeInHealth,
 } from '../state/game.selector';
-import { delay, filter, forkJoin, Observable, switchMap, tap } from 'rxjs';
+import {delay, distinctUntilChanged, filter, forkJoin, map, Observable, switchMap, tap} from 'rxjs';
 import { attackPlayer, selectNewEnemy } from '../state/game.actions';
 import {CharacterType, EnemyType} from '../../shared/types/characters';
 import {TAKE_TURN_DELAY} from "../data/constants";
@@ -35,6 +35,9 @@ export class EnemyComponent implements OnInit {
   public readonly gameWhoseTurn$: Observable<CharacterType> = this.store.select(selectInteractionsWhoseTurn);
   public readonly gameCompleted$: Observable<boolean> = this.store.select(selectGameCompleted);
   public readonly enemyType$: Observable<EnemyType> = this.store.select(selectEnemyTypeState);
+  public readonly isAlive$ = this.enemyHealth$.pipe(
+    map((health) => !!health)
+  );
 
   public charactersTurn: boolean = false;
   public enemyType = EnemyType;
@@ -54,9 +57,9 @@ export class EnemyComponent implements OnInit {
 
     this.gameWhoseTurn$.pipe(
       tap((whoseTurn) => this.charactersTurn = whoseTurn === CharacterType.ENEMY),
-      switchMap(() => this.enemyHealth$),
-    ).subscribe((enemyHealth) => {
-      if (this.isDead(enemyHealth)) {
+      switchMap(() => this.isAlive$),
+    ).subscribe((isAlive) => {
+      if (!isAlive) {
         setTimeout(
           () => this.store.dispatch(selectNewEnemy()),
           TAKE_TURN_DELAY
