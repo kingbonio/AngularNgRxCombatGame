@@ -65,12 +65,12 @@ export class PlayerComponent implements OnInit {
     if (healthChanges.healthApplied !== null) {
       this.healthChangeType = HealthChangeTypes.HEAL;
       this.healthChangeText = `+ ${healthChanges.healthApplied}`;
-    } else if (healthChanges.damageTaken !== null) {
-      this.healthChangeType = HealthChangeTypes.DAMAGE;
-      this.healthChangeText = `- ${healthChanges.damageTaken}`;
     } else if (healthChanges.damageTaken === 0) {
       this.healthChangeType = HealthChangeTypes.MISS;
       this.healthChangeText = 'Missed';
+    } else if (healthChanges.damageTaken !== null) {
+      this.healthChangeType = HealthChangeTypes.DAMAGE;
+      this.healthChangeText = `- ${healthChanges.damageTaken}`;
     } else {
       this.healthChangeType = HealthChangeTypes.DEFAULT;
       this.healthChangeText = '';
