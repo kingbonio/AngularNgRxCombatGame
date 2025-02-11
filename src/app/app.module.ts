@@ -8,10 +8,11 @@ import { gameReducer } from './state/game.reducer';
 import { PlayerModule } from './player/player.module';
 import { GameModule } from './game/game.module';
 import { EnemyModule } from './enemy/enemy.module';
+import {CharacterCardModule} from "./character-card/character-card.module";
 
 
 @NgModule({
-  imports: [CommonModule, BrowserModule, PlayerModule, GameModule, EnemyModule, StoreModule.forRoot({}), StoreModule.forFeature('game', gameReducer)],
+  imports: [CommonModule, BrowserModule, CharacterCardModule, PlayerModule, GameModule, EnemyModule, StoreModule.forRoot({}), StoreModule.forFeature('game', gameReducer)],
   declarations: [AppComponent],
   providers: [],
   bootstrap: [AppComponent],

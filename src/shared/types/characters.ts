@@ -1,6 +1,7 @@
 export enum CharacterType {
   PLAYER = 'Player',
-  ENEMY = 'Enemy'
+  ENEMY = 'Enemy',
+  NONE = 'None',
 }
 
 export enum EnemyType {

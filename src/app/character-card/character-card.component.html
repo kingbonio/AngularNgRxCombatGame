@@ -1,0 +1,28 @@
+<div class="character-box" [ngClass]="charactersTurn ? 'characters-turn' : ''">
+  <!-- Crap ngClass code -->
+  <div class="character-image" [ngClass]="characterType === CharacterType.PLAYER ? 'player' : (enemyType$ | async) === enemyType.BOSS ? 'boss' : 'normal'">
+    <div *ngIf="!(isAlive$ | async)" class="dead-overlay">
+      <div class="dead-text">
+        Dead
+      </div>
+    </div>
+  </div>
+  <div class="information-container">
+    <div class="name-text">Name: {{ characterName$ | async }}</div>
+    <div class="character-stats">
+      <div class="health-text">Health:
+        <div class="health-container">
+          <span>{{ characterHealth$ | async }}</span>
+          <div [ngClass]="healthChangeType">{{ healthChangeText }}</div>
+        </div>
+      </div>
+      <div *ngIf="characterType === CharacterType.PLAYER" class="health-potion-text">Health potions: <span [ngClass]="charactersTurn ? 'highlight-text' : ''">{{ playerHealthPotions$ | async }}</span></div>
+    </div>
+
+    <div *ngIf="characterType === CharacterType.PLAYER" class="actions">
+      <button [disabled]="!(isAlive$ | async) || ((gameWhoseTurn$ | async) !== CharacterType.PLAYER) || (gameCompleted$ | async)" (click)="attackEnemy()">Attack </button>
+
+      <button [disabled]="!(isAlive$ | async) || ((gameWhoseTurn$ | async) !== CharacterType.PLAYER) || (gameCompleted$ | async) || !(playerHealthPotions$ | async)" (click)="heal()">Heal</button>
+    </div>
+  </div>
+</div>

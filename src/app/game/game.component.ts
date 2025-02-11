@@ -31,4 +31,6 @@ export class GameComponent implements OnInit {
   public restart(): void {
     this.store.dispatch(resetGame())
   }
+
+  protected readonly CharacterType = CharacterType;
 }

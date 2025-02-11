@@ -14,7 +14,6 @@ import {CharacterType, EnemyType} from '../../shared/types/characters';
 import {TAKE_TURN_DELAY} from "../data/constants";
 import {HealthChangeTypes} from "../../shared/types/health";
 
-
 @Component({
   selector: 'app-enemy',
   templateUrl: './enemy.component.html',
@@ -83,4 +82,6 @@ export class EnemyComponent implements OnInit {
       this.healthChangeText = '';
     }, 900);
   }
+
+  protected readonly CharacterType = CharacterType;
 }

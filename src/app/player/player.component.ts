@@ -5,8 +5,8 @@ import {
   IChangeInHealth,
   selectGameCompleted,
   selectInteractionsWhoseTurn, selectLastChangeInHealth,
-  selectPlayerHealth as selectPlayerHealth,
-  selectPlayerHealthPotionsState as selectPlayerHealthPotions,
+  selectPlayerHealth,
+  selectPlayerHealthPotionsState,
   selectPlayerName
 } from '../state/game.selector';
 import { heal, attackPlayer, takeDamageEnemy } from '../state/game.actions';
@@ -24,7 +24,7 @@ export class PlayerComponent implements OnInit {
 
   public readonly playerName$: Observable<string> = this.store.select(selectPlayerName);
   public readonly playerHealth$: Observable<number> = this.store.select(selectPlayerHealth);
-  public readonly playerHealthPotions$: Observable<number> = this.store.select(selectPlayerHealthPotions);
+  public readonly playerHealthPotions$: Observable<number> = this.store.select(selectPlayerHealthPotionsState);
   public readonly lastChangeInHealth$: Observable<IChangeInHealth> = this.store.select(selectLastChangeInHealth);
   public readonly gameWhoseTurn$: Observable<string> = this.store.select(selectInteractionsWhoseTurn);
   public readonly gameCompleted$: Observable<boolean> = this.store.select(selectGameCompleted);
