@@ -1,6 +1,6 @@
 import {CharacterType} from '../../shared/types/characters';
 import {BOSS_FREQUENCY, FREE_POTIONS_AFTER_BOSS, MAX_ENEMY_DAMAGE, MAX_PLAYER_DAMAGE} from '../data/constants';
-import {calculatePlayerDamage} from '../util/combat-rules';
+import {calculateDamage} from '../util/combat-rules';
 import {getActionText, getPlayerHealAmount, takeHealthPotion} from '../util/reducer.helpers';
 import {bossEnemyInitialState, IGameState, initialState, normalEnemyInitialState} from './game.selector';
 
@@ -35,7 +35,7 @@ export class GameReducerHandlers {
 
   public static attackPlayer(state: IGameState): IGameState {
     console.log("Reducer - attacking player");
-    const damageTaken = calculatePlayerDamage(MAX_ENEMY_DAMAGE);
+    const damageTaken = calculateDamage(MAX_ENEMY_DAMAGE);
     const playerHealth =
       state.game.player.health - damageTaken < 0
         ? 0
@@ -60,7 +60,7 @@ export class GameReducerHandlers {
   }
 
   public static takeDamageEnemy(state: IGameState): IGameState {
-    const damageTaken = calculatePlayerDamage(MAX_PLAYER_DAMAGE);
+    const damageTaken = calculateDamage(MAX_PLAYER_DAMAGE);
     const enemyHealth =
     state.game.enemy.health - damageTaken < 0
     ? 0

@@ -10,7 +10,7 @@ import {
   selectInteractionsWhoseTurn,
   selectLastChangeInHealth,
 } from '../state/game.selector';
-import {map, Observable, of, switchMap, tap} from 'rxjs';
+import {Observable, tap} from 'rxjs';
 import {attackPlayer, heal, selectNewEnemy, takeDamageEnemy} from '../state/game.actions';
 import {CharacterStyle, CharacterType} from '../../shared/types/characters';
 import {TAKE_TURN_DELAY} from "../data/constants";
@@ -58,7 +58,7 @@ export class CharacterCardComponent implements OnInit {
 
     this.gameWhoseTurn$.pipe(
       tap((whoseTurn) => this.charactersTurn = whoseTurn === this.characterType)
-    ).subscribe((whoseTurn) => {
+    ).subscribe(() => {
       if (!this.isAlive && this.characterType === CharacterType.ENEMY) {
         setTimeout(
           () => this.store.dispatch(selectNewEnemy()),
@@ -73,7 +73,7 @@ export class CharacterCardComponent implements OnInit {
     });
   }
 
-  public triggerHealthChangeAnimation(healthChanges: IChangeInHealth): void {
+  private triggerHealthChangeAnimation(healthChanges: IChangeInHealth): void {
     if (healthChanges.healthApplied !== null) {
       this.healthChangeType = HealthChangeTypes.HEAL;
       this.healthChangeText = `+ ${healthChanges.healthApplied}`;
