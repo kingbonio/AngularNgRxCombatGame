@@ -26,31 +26,29 @@ export class CharacterCardComponent implements OnInit {
 
   private store: Store = inject(Store);
 
-  // TODO This isn't good
-  public characterName$: Observable<string> = of('');
-  public characterStyle$: Observable<CharacterStyle> = of(CharacterStyle.NONE);
-  public characterHealth$: Observable<number> = of(-1);
-  public characterHealthPotions$: Observable<number | null> = of(0);
-  public isAlive$: Observable<boolean> = of(true);
-
   public readonly lastChangeInHealth$: Observable<IChangeInHealth> = this.store.select(selectLastChangeInHealth);
   public readonly gameWhoseTurn$: Observable<CharacterType> = this.store.select(selectInteractionsWhoseTurn);
   public readonly gameCompleted$: Observable<boolean> = this.store.select(selectGameCompleted);
 
+  public characterName: string = '';
+  public characterStyle: CharacterStyle = CharacterStyle.NONE;
+  public characterHealth: number = 0;
+  public characterHealthPotions: number= 0;
+  public isAlive: boolean = true;
   public charactersTurn: boolean = false;
   public healthChangeType: HealthChangeTypes = HealthChangeTypes.DEFAULT;
   public healthChangeText: string = '';
 
-  public ngOnInit(): void {
-    // TODO This isn't good
-    this.characterName$ = this.store.select(selectCharacterNameState(this.characterType));
-    this.characterHealth$ = this.store.select(selectCharacterHealthState(this.characterType));
-    this.characterHealthPotions$ = this.store.select(selectCharacterHealthPotionsState(this.characterType));
-    this.characterStyle$ = this.store.select(selectCharacterStyleState(this.characterType));
+  public readonly CharacterType = CharacterType;
 
-    this.isAlive$ = this.characterHealth$.pipe(
-      map((health) => !!health)
-    );
+  public ngOnInit(): void {
+    this.store.select(selectCharacterNameState(this.characterType)).subscribe((state) => this.characterName = state);
+    this.store.select(selectCharacterHealthState(this.characterType)).subscribe((state) => {
+      this.characterHealth = state;
+      this.isAlive = !!state;
+    });
+    this.store.select(selectCharacterHealthPotionsState(this.characterType)).subscribe((state) => this.characterHealthPotions = state);
+    this.store.select(selectCharacterStyleState(this.characterType)).subscribe((state) => this.characterStyle = state);
 
     this.lastChangeInHealth$.subscribe((healthChangeDetails: IChangeInHealth) => {
       if (healthChangeDetails.whoseHealthChanged === this.characterType) {
@@ -59,10 +57,9 @@ export class CharacterCardComponent implements OnInit {
     });
 
     this.gameWhoseTurn$.pipe(
-      tap((whoseTurn) => this.charactersTurn = whoseTurn === this.characterType),
-      switchMap(() => this.isAlive$),
-    ).subscribe((isAlive) => {
-      if (!isAlive && this.characterType === CharacterType.ENEMY) {
+      tap((whoseTurn) => this.charactersTurn = whoseTurn === this.characterType)
+    ).subscribe((whoseTurn) => {
+      if (!this.isAlive && this.characterType === CharacterType.ENEMY) {
         setTimeout(
           () => this.store.dispatch(selectNewEnemy()),
           TAKE_TURN_DELAY
@@ -74,14 +71,6 @@ export class CharacterCardComponent implements OnInit {
         );
       }
     });
-  }
-
-  public heal(): void  {
-    this.store.dispatch(heal());
-  }
-
-  public attackEnemy(): void  {
-    this.store.dispatch(takeDamageEnemy());
   }
 
   public triggerHealthChangeAnimation(healthChanges: IChangeInHealth): void {
@@ -105,5 +94,11 @@ export class CharacterCardComponent implements OnInit {
     }, 900);
   }
 
-  protected readonly CharacterType = CharacterType;
+  public healPlayer(): void  {
+    this.store.dispatch(heal());
+  }
+
+  public attackEnemy(): void  {
+    this.store.dispatch(takeDamageEnemy());
+  }
 }

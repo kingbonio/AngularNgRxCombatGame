@@ -198,5 +198,5 @@ export const selectCharacterHealthState = (characterType: CharacterType) => {
 }
 
 export const selectCharacterHealthPotionsState = (characterType: CharacterType) => {
-  return createSelector(selectGameState, (state: IGameState) => characterType === CharacterType.PLAYER ? state.game.player.healthPotions : null)
+  return createSelector(selectGameState, (state: IGameState) => characterType === CharacterType.PLAYER ? state.game.player.healthPotions : 0)
 }
