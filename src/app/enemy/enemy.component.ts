@@ -10,7 +10,7 @@ import {
 } from '../state/game.selector';
 import {combineLatest, delay, distinctUntilChanged, filter, forkJoin, map, Observable, switchMap, tap} from 'rxjs';
 import { attackPlayer, selectNewEnemy } from '../state/game.actions';
-import {CharacterType, EnemyType} from '../../shared/types/characters';
+import {CharacterStyle, CharacterType, EnemyType} from '../../shared/types/characters';
 import {TAKE_TURN_DELAY} from "../data/constants";
 import {HealthChangeTypes} from "../../shared/types/health";
 
@@ -27,13 +27,13 @@ export class EnemyComponent implements OnInit {
   public readonly lastChangeInHealth$: Observable<IChangeInHealth> = this.store.select(selectLastChangeInHealth);
   public readonly gameWhoseTurn$: Observable<CharacterType> = this.store.select(selectInteractionsWhoseTurn);
   public readonly gameCompleted$: Observable<boolean> = this.store.select(selectGameCompleted);
-  public readonly enemyType$: Observable<EnemyType> = this.store.select(selectEnemyTypeState);
+  public readonly enemyType$: Observable<CharacterStyle> = this.store.select(selectEnemyTypeState);
   public readonly isAlive$ = this.enemyHealth$.pipe(
     map((health) => !!health)
   );
 
   public charactersTurn: boolean = false;
-  public enemyType = EnemyType;
+  public characterStyle = CharacterStyle;
   public healthChangeType: HealthChangeTypes = HealthChangeTypes.DEFAULT;
   public healthChangeText: string = '';
 

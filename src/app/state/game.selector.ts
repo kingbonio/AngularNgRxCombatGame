@@ -1,5 +1,5 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import {CharacterType, EnemyType} from '../../shared/types/characters';
+import {CharacterStyle, CharacterType, EnemyType, PlayerType} from '../../shared/types/characters';
 import {
   BOSS_ENEMY,
   NORMAL_ENEMY,
@@ -12,12 +12,14 @@ export interface IPlayer {
   name: string;
   health: number;
   healthPotions: number;
+  style: CharacterStyle;
 }
 
 export interface IEnemy {
-  health: number;
-  type: EnemyType;
   name: string;
+  health: number;
+  healthPotions: number;
+  style: CharacterStyle;
 }
 
 export const normalEnemyInitialState: IEnemy = NORMAL_ENEMY;
@@ -57,6 +59,7 @@ export const initialState: IGameState = {
       name: PLAYER_NAME,
       health: PLAYER_INITIAL_HEALTH,
       healthPotions: PLAYER_INITIAL_HEALTH_POTION_COUNT,
+      style: CharacterStyle.PLAYER
     },
     enemy: normalEnemyInitialState,
     interactions: {
@@ -143,15 +146,11 @@ export const selectPlayerHealth = createSelector(
   (state: IPlayer) => state.health
 );
 
-export const selectPlayerHealthState = createSelector(
-  selectPlayerState,
-  (state: IPlayer) => state.health
-);
-
 export const selectPlayerHealthPotionsState = createSelector(
   selectPlayerState,
   (state: IPlayer) => state.healthPotions
 );
+
 
 /**
  * Enemy states
@@ -174,5 +173,30 @@ export const selectEnemyNameState = createSelector(
 
 export const selectEnemyTypeState = createSelector(
   selectEnemyState,
-  (state: IEnemy) => state.type
+  (state: IEnemy) => state.style
 )
+
+
+/**
+ * Character states
+ */
+
+export const selectCharacterState = (characterType: CharacterType) => {
+  return createSelector(selectGameState, (state: IGameState) => characterType === CharacterType.PLAYER ? state.game.player : state.game.enemy)
+}
+
+export const selectCharacterNameState = (characterType: CharacterType) => {
+  return createSelector(selectGameState, (state: IGameState) => characterType === CharacterType.PLAYER ? state.game.player.name : state.game.enemy.name)
+}
+
+export const selectCharacterStyleState = (characterType: CharacterType) => {
+  return createSelector(selectGameState, (state: IGameState) => characterType === CharacterType.PLAYER ? state.game.player.style : state.game.enemy.style)
+}
+
+export const selectCharacterHealthState = (characterType: CharacterType) => {
+  return createSelector(selectGameState, (state: IGameState) => characterType === CharacterType.PLAYER ? state.game.player.health : state.game.enemy.health)
+}
+
+export const selectCharacterHealthPotionsState = (characterType: CharacterType) => {
+  return createSelector(selectGameState, (state: IGameState) => characterType === CharacterType.PLAYER ? state.game.player.healthPotions : null)
+}

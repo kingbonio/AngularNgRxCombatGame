@@ -2,17 +2,17 @@ import {Component, inject, Input, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {
   IChangeInHealth,
-  selectEnemyHealthState,
-  selectEnemyNameState,
-  selectEnemyTypeState, selectGameCompleted,
+  selectCharacterHealthPotionsState,
+  selectCharacterHealthState,
+  selectCharacterNameState,
+  selectCharacterStyleState,
+  selectGameCompleted,
   selectInteractionsWhoseTurn,
-  selectLastChangeInHealth, selectPlayerHealthPotionsState,
-  selectPlayerHealthState,
-  selectPlayerName,
+  selectLastChangeInHealth,
 } from '../state/game.selector';
 import {map, Observable, of, switchMap, tap} from 'rxjs';
 import {attackPlayer, heal, selectNewEnemy, takeDamageEnemy} from '../state/game.actions';
-import {CharacterType, EnemyType} from '../../shared/types/characters';
+import {CharacterStyle, CharacterType} from '../../shared/types/characters';
 import {TAKE_TURN_DELAY} from "../data/constants";
 import {HealthChangeTypes} from "../../shared/types/health";
 
@@ -28,26 +28,25 @@ export class CharacterCardComponent implements OnInit {
 
   // TODO This isn't good
   public characterName$: Observable<string> = of('');
+  public characterStyle$: Observable<CharacterStyle> = of(CharacterStyle.NONE);
   public characterHealth$: Observable<number> = of(-1);
-  public playerHealthPotions$: Observable<number> = of(0);
+  public characterHealthPotions$: Observable<number | null> = of(0);
+  public isAlive$: Observable<boolean> = of(true);
 
   public readonly lastChangeInHealth$: Observable<IChangeInHealth> = this.store.select(selectLastChangeInHealth);
   public readonly gameWhoseTurn$: Observable<CharacterType> = this.store.select(selectInteractionsWhoseTurn);
-  // TODO How to handle this?
-  public readonly enemyType$: Observable<EnemyType> = this.store.select(selectEnemyTypeState);
   public readonly gameCompleted$: Observable<boolean> = this.store.select(selectGameCompleted);
-  public isAlive$: Observable<boolean> = of(true);
 
   public charactersTurn: boolean = false;
-  public enemyType = EnemyType;
   public healthChangeType: HealthChangeTypes = HealthChangeTypes.DEFAULT;
   public healthChangeText: string = '';
 
   public ngOnInit(): void {
     // TODO This isn't good
-    this.characterName$ = this.characterType === CharacterType.ENEMY ? this.store.select(selectEnemyNameState) : this.store.select(selectPlayerName);
-    this.characterHealth$ = this.characterType === CharacterType.ENEMY ? this.store.select(selectEnemyHealthState) : this.store.select(selectPlayerHealthState);
-    this.playerHealthPotions$ = this.characterType === CharacterType.PLAYER ?  this.store.select(selectPlayerHealthPotionsState) : of(0);
+    this.characterName$ = this.store.select(selectCharacterNameState(this.characterType));
+    this.characterHealth$ = this.store.select(selectCharacterHealthState(this.characterType));
+    this.characterHealthPotions$ = this.store.select(selectCharacterHealthPotionsState(this.characterType));
+    this.characterStyle$ = this.store.select(selectCharacterStyleState(this.characterType));
 
     this.isAlive$ = this.characterHealth$.pipe(
       map((health) => !!health)
