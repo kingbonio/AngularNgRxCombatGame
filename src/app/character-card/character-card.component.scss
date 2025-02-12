@@ -9,7 +9,16 @@
   }
 
   .character-image {
-    background-image: url("../../assets/images/player.png");
+    &.player {
+      background-image: url("../../assets/images/player.png");
+    }
+    &.boss {
+      background-image: url("../../assets/images/boss.png");
+    }
+    &.normal-enemy {
+      background-image: url("../../assets/images/enemy.png");
+    }
+
     background-repeat: no-repeat;
     width: 400px;
     height: 400px;
@@ -43,9 +52,9 @@
   }
 
   .character-stats {
-    padding-bottom: 15px;
     display: flex;
     justify-content: space-between;
+    padding-bottom: 15px;
 
     .health-text {
       .health-container {
